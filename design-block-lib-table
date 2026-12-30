@@ -1,0 +1,4 @@
+(design_block_lib_table
+	(version 7)
+	(lib (name "LyndLabs-Displays") (type "KiCad") (uri "${LYNDLABS_KICAD_LIB}/blocks/LyndLabs-Displays.kicad_blocks") (options "") (descr "LyndLabs reusable display design blocks (schematic + per-side layout variants)"))
+)

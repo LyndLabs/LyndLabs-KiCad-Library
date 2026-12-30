@@ -1,0 +1,14 @@
+{
+"description": "SSD1315 72x40 OLED, back-side placement variant. Empty scaffold: add the schematic fragment and back-side layout in KiCad.",
+"keywords": "OLED display SSD1315 72x40 back",
+"fields": {
+"Part": "SSD1315",
+"Resolution": "72x40",
+"Layout_Variant": "Back",
+"Block_Version": "0.1.0",
+"Status": "empty-scaffold",
+"Sch_Format": "20260306",
+"Pcb_Format": "20260206",
+"KiCad_Target": "10.0"
+}
+}

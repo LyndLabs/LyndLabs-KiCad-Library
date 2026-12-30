@@ -1,0 +1,36 @@
+# --- KiCad local/runtime settings (not meant for version control) ---
+*.kicad_prl
+fp-info-cache
+
+# --- KiCad backups & autosave ---
+*-backups/
+_autosave-*
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.bak
+*~
+
+# --- Lock files ---
+*.lck
+~*.lck
+~$*
+
+# --- ERC / DRC / fabrication & export outputs ---
+*-erc.rpt
+*-drc.rpt
+*.drc
+*.net
+gerbers/
+*.zip
+
+# --- FreeCAD working artifacts ---
+*.FCBak
+*.FCStd1
+
+# --- Python tooling ---
+__pycache__/
+*.py[cod]
+
+# --- OS cruft ---
+.DS_Store
+Thumbs.db

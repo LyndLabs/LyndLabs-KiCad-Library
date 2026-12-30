@@ -1,0 +1,14 @@
+{
+"description": "SH1106 128x64 OLED, front-side placement variant. Empty scaffold: add the schematic fragment and front-side layout in KiCad.",
+"keywords": "OLED display SH1106 128x64 front",
+"fields": {
+"Part": "SH1106",
+"Resolution": "128x64",
+"Layout_Variant": "Front",
+"Block_Version": "0.1.0",
+"Status": "empty-scaffold",
+"Sch_Format": "20260306",
+"Pcb_Format": "20260206",
+"KiCad_Target": "10.0"
+}
+}

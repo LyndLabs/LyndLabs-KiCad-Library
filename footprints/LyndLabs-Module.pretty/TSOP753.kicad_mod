@@ -1,0 +1,121 @@
+(footprint "TSOP753"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "U8"
+		(at 0 -0.5 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "200d976a-793c-4c63-9b99-64cbcf264acb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TSOP75338"
+		(at 0 1 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "97d6d3af-4d6a-4965-aa10-3fb88d69214f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e0a3a327-1dca-4210-80dc-2c996b6d7dca")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cd1ab319-2b1a-4afd-ab61-f4bcd6e81299")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -3.3 -1.25)
+		(end 3.5 1.25)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "4e57564c-8572-4c28-ab79-770eee30369a")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 2.5 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "40756479-670e-4af8-a8b3-e7b94dc1606a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1.905 1.25 180)
+		(size 0.8 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "a95bef4f-ebcd-4b5b-96fe-b37b3eaa1011")
+	)
+	(pad "2" smd roundrect
+		(at -0.635 1.25 180)
+		(size 0.8 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "bc2577f0-50f3-4748-a70c-d67123be13b1")
+	)
+	(pad "3" smd roundrect
+		(at 0.635 1.25 180)
+		(size 0.8 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "54b5af25-11a1-43da-a3df-ad90534a2897")
+	)
+	(pad "4" smd roundrect
+		(at 1.905 1.25 180)
+		(size 0.8 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "95aaf8f4-086d-42b1-a7f5-62d54b1cf1d3")
+	)
+	(embedded_fonts no)
+	(model "${LYNDLABS_KICAD_LIB}/3dmodels/LyndLabs-LED.3dshapes/82672Heimdall.stp"
+		(offset
+			(xyz 0 -1 1.5)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 -0 180)
+		)
+	)
+)

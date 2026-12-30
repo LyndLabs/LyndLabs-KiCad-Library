@@ -1,0 +1,9 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "LyndLabs-Button") (type "KiCad") (uri "${LYNDLABS_KICAD_LIB}/footprints/LyndLabs-Button.pretty") (options "") (descr "LyndLabs Button library"))
+	(lib (name "LyndLabs-Connector-Card") (type "KiCad") (uri "${LYNDLABS_KICAD_LIB}/footprints/LyndLabs-Connector-Card.pretty") (options "") (descr "LyndLabs Connector Card library"))
+	(lib (name "LyndLabs-Display") (type "KiCad") (uri "${LYNDLABS_KICAD_LIB}/footprints/LyndLabs-Display.pretty") (options "") (descr "LyndLabs Display library"))
+	(lib (name "LyndLabs-Module") (type "KiCad") (uri "${LYNDLABS_KICAD_LIB}/footprints/LyndLabs-Module.pretty") (options "") (descr "LyndLabs Module library"))
+	(lib (name "LyndLabs-RF") (type "KiCad") (uri "${LYNDLABS_KICAD_LIB}/footprints/LyndLabs-RF.pretty") (options "") (descr "LyndLabs RF library"))
+	(lib (name "LyndLabs-TestPoint") (type "KiCad") (uri "${LYNDLABS_KICAD_LIB}/footprints/LyndLabs-TestPoint.pretty") (options "") (descr "LyndLabs TestPoint library"))
+)

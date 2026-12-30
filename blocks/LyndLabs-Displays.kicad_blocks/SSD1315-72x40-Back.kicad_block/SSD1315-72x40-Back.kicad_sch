@@ -1,0 +1,10 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "af5fbf05-2db6-491c-84a2-8ce29c90a25e")
+	(paper "A4")
+	(lib_symbols)
+	(symbol_instances)
+	(embedded_fonts no)
+)

@@ -1,0 +1,5 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "LyndLabs-Connector-Card") (type "KiCad") (uri "${LYNDLABS_KICAD_LIB}/symbols/LyndLabs-Connector-Card.kicad_sym") (options "") (descr "LyndLabs Connector Card library"))
+	(lib (name "LyndLabs-RF") (type "KiCad") (uri "${LYNDLABS_KICAD_LIB}/symbols/LyndLabs-RF.kicad_sym") (options "") (descr "LyndLabs RF library"))
+)
