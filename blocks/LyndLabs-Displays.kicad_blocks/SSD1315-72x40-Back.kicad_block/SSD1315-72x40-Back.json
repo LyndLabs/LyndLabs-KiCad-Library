@@ -5,10 +5,13 @@
 "Part": "SSD1315",
 "Resolution": "72x40",
 "Layout_Variant": "Back",
-"Block_Version": "0.1.0",
-"Status": "empty-scaffold",
+"Status": "schematic-synced; layout-pending",
 "Sch_Format": "20260306",
 "Pcb_Format": "20260206",
-"KiCad_Target": "10.0"
+"KiCad_Target": "10.0",
+"Layout_Version": "0.1.0",
+"Sch_Version": "1.0.0",
+"Sch_Date": "2026-12-30",
+"Sch_Source": "script-synced"
 }
 }

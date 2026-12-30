@@ -1,14 +1,17 @@
 {
-"description": "SH1106 128x64 OLED, back-side placement variant. Empty scaffold: add the schematic fragment and back-side layout in KiCad.",
+"description": "SH1106 128x64 OLED, back-side placement variant. Schematic v1.0.0 (synced from block-sources); back-side layout pending.",
 "keywords": "OLED display SH1106 128x64 back",
 "fields": {
 "Part": "SH1106",
 "Resolution": "128x64",
 "Layout_Variant": "Back",
-"Block_Version": "0.1.0",
-"Status": "empty-scaffold",
+"Status": "schematic-synced; layout-pending",
 "Sch_Format": "20260306",
 "Pcb_Format": "20260206",
-"KiCad_Target": "10.0"
+"KiCad_Target": "10.0",
+"Layout_Version": "0.1.0",
+"Sch_Version": "1.0.0",
+"Sch_Date": "2026-12-30",
+"Sch_Source": "script-synced"
 }
 }

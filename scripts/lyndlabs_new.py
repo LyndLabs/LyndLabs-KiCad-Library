@@ -17,7 +17,7 @@ assembled as [vendor_]item[_tag][_variant] (separator configurable, default '_')
 Pass --org to also embed 'LyndLabs' in the item name (redundant with the library,
 off by default).
 """
-import argparse, os, shutil, sys
+import argparse, os, shutil, sys, json
 import kicad_lib as K
 
 REF_BY_CAT = {
@@ -155,6 +155,40 @@ def create_block(group, item, variants, vendor="", tag="", org=False,
         print("created block  :", f"{glib} :: {name}", f"({os.path.relpath(d, K.REPO)})")
     if new: print("registered     : design-block-lib-table ->", glib)
 
+def sync_block_schematic(group, item, tag="", source=None, variants=None,
+                         sch_version=None, sch_date=None, sep="-"):
+    """Copy one canonical schematic into every layout variant of a block.
+
+    NON-KiCad-native: KiCad binds one schematic + <=1 layout per .kicad_block, so a
+    single schematic shared across layout variants is a LyndLabs convention. The
+    canonical schematic lives under block-sources/<lib>/<stem>.kicad_sch; this stamps
+    a byte copy (with a stable per-variant root UUID) into each <stem>-<variant> block.
+    Layout (.kicad_pcb) files are never touched. Locked (KiCad-open) blocks are skipped.
+    """
+    glib = group if group.startswith("LyndLabs-") else "LyndLabs-" + group
+    stem = sep.join([t for t in (K.clean(item), K.clean(tag)) if t])
+    src = source or K.source_sch_path(glib, stem)
+    if not os.path.exists(src):
+        raise SystemExit(f"canonical schematic not found: {os.path.relpath(src, K.REPO)}\n"
+                         f"  create it first (author the schematic, then copy it there).")
+    targets = K.find_variant_blocks(glib, stem, sep=sep, only=variants)
+    if not targets:
+        raise SystemExit(f"no variant blocks found for {glib} :: {stem}{sep}*")
+
+    src_text = open(src).read()
+    print("source schematic:", os.path.relpath(src, K.REPO))
+    for bname, variant, bdir in targets:
+        if K.block_is_locked(bdir):
+            print("  SKIPPED (KiCad open / locked):", bname)
+            continue
+        sch_path = os.path.join(bdir, bname + ".kicad_sch")
+        text = K.set_root_uuid(src_text, K.stable_uuid(glib + "/" + bname))
+        open(sch_path, "w").write(text)
+        K.stamp_schematic_fields(os.path.join(bdir, bname + ".json"),
+                                 sch_version=sch_version, sch_date=sch_date)
+        tail = f" (Sch_Version={sch_version})" if sch_version else ""
+        print("  synced ->", f"{variant}{tail}")
+
 # ---------------------------------------------------------------- interactive
 def ask(prompt, default=""):
     s = input(f"{prompt}{f' [{default}]' if default else ''}: ").strip()
@@ -219,18 +253,28 @@ def menu_block():
     with_pcb = confirm("Include a .kicad_pcb layout per variant?", True)
     create_block(group, item, variants, vendor, tag, org, sep=sep, with_pcb=with_pcb)
 
+def menu_sync():
+    group = ask("Block library group", "Displays")
+    item = ask("Item / part (e.g. SH1106)")
+    tag = ask("Tag (optional, e.g. 128x64)")
+    sep = ask("Separator", "-")
+    sv = ask("Schematic version to stamp (optional, e.g. 1.0.0)")
+    sync_block_schematic(group, item, tag, sch_version=sv or None, sep=sep)
+
 def menu():
     while True:
         print("\nLyndLabs KiCad library helper")
         print("  1) New symbol (+ footprint + placeholder STEP)")
         print("  2) Copy an existing symbol for modification")
         print("  3) New design block with named variants")
+        print("  4) Sync canonical schematic into a block's layout variants")
         print("  q) quit")
         c = input("> ").strip().lower()
         try:
             if c == "1": menu_symbol(copy=False)
             elif c == "2": menu_symbol(copy=True)
             elif c == "3": menu_block()
+            elif c == "4": menu_sync()
             elif c in ("q", "quit", "exit", ""): return
             else: print("?")
         except (KeyboardInterrupt, EOFError):
@@ -270,6 +314,15 @@ def main():
     b.add_argument("--sep", default="-"); b.add_argument("--org", action="store_true")
     b.add_argument("--no-pcb", action="store_true")
 
+    y = sub.add_parser("sync", help="copy the canonical schematic into every layout variant "
+                                     "(LyndLabs convention, not KiCad-native)")
+    y.add_argument("--group", required=True); y.add_argument("--item", required=True)
+    y.add_argument("--tag", default=""); y.add_argument("--variants", nargs="+", default=None)
+    y.add_argument("--source", default=None,
+                   help="canonical .kicad_sch (default: block-sources/<lib>/<stem>.kicad_sch)")
+    y.add_argument("--sch-version", default=None); y.add_argument("--sch-date", default=None)
+    y.add_argument("--sep", default="-")
+
     if len(sys.argv) == 1:
         menu(); return
     a = ap.parse_args()
@@ -288,6 +341,9 @@ def main():
     elif a.cmd == "block":
         create_block(a.group, a.item, a.variants, a.vendor, a.tag, a.org,
                      a.desc, a.keywords, a.sep, with_pcb=not a.no_pcb)
+    elif a.cmd == "sync":
+        sync_block_schematic(a.group, a.item, a.tag, a.source, a.variants,
+                             a.sch_version, a.sch_date, a.sep)
     else:
         menu()
 

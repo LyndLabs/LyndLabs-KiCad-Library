@@ -8,6 +8,7 @@ _autosave-*
 *.kicad_sch-bak
 *.kicad_pcb-bak
 *.bak
+*.bak-*
 *~
 
 # --- Lock files ---

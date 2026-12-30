@@ -4,7 +4,7 @@
 Format versions (what KiCad 10 writes, verified with kicad-cli):
     kicad_sym 20251024   kicad_sch 20260306   kicad_pcb 20260206   generator_version 10.0
 """
-import os, re, uuid, json
+import os, re, uuid, json, glob, datetime
 
 SYM_VER = "20251024"
 SCH_VER = "20260306"
@@ -177,13 +177,73 @@ def make_block(group_lib, name, fields=None, description="", keywords="", with_p
     open(os.path.join(d, name + ".kicad_sch"), "w").write(empty_sch())
     if with_pcb:
         open(os.path.join(d, name + ".kicad_pcb"), "w").write(empty_pcb())
-    f = {"Block_Version": BLOCK_VERSION, "Status": "empty-scaffold",
+    f = {"Sch_Version": "0.0.0", "Layout_Version": BLOCK_VERSION, "Status": "empty-scaffold",
          "Sch_Format": SCH_VER, "Pcb_Format": PCB_VER, "KiCad_Target": GEN_VER}
     if fields:
         f = {**fields, **f}
     meta = {"description": description, "keywords": keywords, "fields": f}
     open(os.path.join(d, name + ".json"), "w").write(json.dumps(meta, indent=0))
     return d
+
+# --------------------------------------- shared-schematic sync (NON-KiCad-native)
+# KiCad binds one schematic + <=1 layout per .kicad_block. To get "one schematic,
+# many layouts" we keep a canonical schematic under block-sources/ and copy it into
+# each variant block. This is a LyndLabs convention, NOT a KiCad feature.
+SRC_ROOT = "block-sources"
+
+def block_lib_dir(group_lib):
+    return P("blocks", group_lib + ".kicad_blocks")
+
+def source_sch_path(group_lib, stem):
+    return P(SRC_ROOT, group_lib, stem + ".kicad_sch")
+
+def stable_uuid(key):
+    """Deterministic per-key UUID so re-syncs don't churn and variants never collide."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "lyndlabs:" + key))
+
+def set_root_uuid(sch_text, new_uuid):
+    """Replace only the first (uuid "...") — the schematic's root sheet UUID."""
+    return re.sub(r'(\(uuid ")[0-9a-fA-F-]+(")', r'\g<1>' + new_uuid + r'\2', sch_text, count=1)
+
+def block_is_locked(block_dir):
+    """True if KiCad appears to have the block open (any .lck present)."""
+    return bool(glob.glob(os.path.join(block_dir, "*.lck")) +
+                glob.glob(os.path.join(block_dir, "~*.lck")))
+
+def find_variant_blocks(group_lib, stem, sep="-", only=None):
+    """[(block_name, variant, block_dir)] for <stem><sep><variant>.kicad_block folders."""
+    lib_dir = block_lib_dir(group_lib)
+    out = []
+    if os.path.isdir(lib_dir):
+        for d in sorted(os.listdir(lib_dir)):
+            if not d.endswith(".kicad_block"):
+                continue
+            bname = d[:-len(".kicad_block")]
+            if not bname.startswith(stem + sep):
+                continue
+            variant = bname[len(stem) + len(sep):]
+            if only and variant not in only:
+                continue
+            out.append((bname, variant, os.path.join(lib_dir, d)))
+    return out
+
+def stamp_schematic_fields(json_path, sch_version=None, sch_date=None):
+    """Update a block's .json: Sch_Version/Sch_Date, migrate Block_Version->Layout_Version,
+    and advance an empty-scaffold Status. Records that the schematic is script-synced."""
+    if not os.path.exists(json_path):
+        return
+    meta = json.load(open(json_path))
+    f = meta.get("fields", {})
+    if "Block_Version" in f and "Layout_Version" not in f:
+        f["Layout_Version"] = f.pop("Block_Version")
+    if sch_version:
+        f["Sch_Version"] = sch_version
+    f["Sch_Date"] = sch_date or datetime.date.today().isoformat()
+    f["Sch_Source"] = "script-synced"  # NON-KiCad-native: not hand-edited in the variant
+    if not f.get("Status") or "empty-scaffold" in f.get("Status", ""):
+        f["Status"] = "schematic-synced; layout-pending"
+    meta["fields"] = f
+    open(json_path, "w").write(json.dumps(meta, indent=0))
 
 # ---------------------------------------------------------------- lib tables
 _TABLES = {
