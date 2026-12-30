@@ -34,3 +34,6 @@ __pycache__/
 # --- OS cruft ---
 .DS_Store
 Thumbs.db
+
+# --- Local working/staging material (non-library) ---
+.assets/
